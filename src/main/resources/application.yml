@@ -1,0 +1,30 @@
+# Environment-specific values come from env vars. Never put secrets here: the repo is public.
+spring:
+  application:
+    name: nextstep-registry-service
+  datasource:
+    # The database user must be a member of nextstep_app (row-level security applies).
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:nextstep}
+    username: ${DB_USER:nextstep_registry}
+    password: ${DB_PASSWORD:}
+
+server:
+  port: 8080
+  shutdown: graceful
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true   # /actuator/health/liveness and /readiness for k8s
+
+nextstep:
+  auth:
+    # Must match user-service (OPHC-185).
+    issuer: https://nextstep.openphc.org/user-service
+    audience: nextstep
+    jwks-uri: ${USER_SERVICE_JWKS_URI:http://nextstep-user-service:8080/api/auth/.well-known/jwks.json}
