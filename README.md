@@ -2,7 +2,7 @@
 
 `registry-service` of Next Step, the care-navigation app for the OpenPHC pilot (HRP and NCD, Ballabhgarh). Java 25 and Spring Boot.
 
-**Status:** not started, no code yet. This repo has its structure, CI and Dockerfile ready; the first commit of code makes CI build and deploy it.
+**Status:** member search and open API (OPHC-187, part of OPHC-58): `POST /api/members/search` (name or phone in the JSON body, never in the URL) and `GET /api/members/{id}`. Every call needs the access token from user-service, checked against its JWKS (`USER_SERVICE_JWKS_URI`). The database user must be a member of `nextstep_app`.
 
 ## What it does
 
